@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fathom — A Product House</title>
+<meta name="description" content="Fathom is a small senior team designing and building websites, product interfaces, brand systems and the software behind them.">
+<meta name="theme-color" content="#F2F1ED">
+<link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Cpath d='M8 11h16M10 16h12M13 21h6' stroke='%23F2F1ED' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<script>
+  /* Runs before first paint. Deferred scripts are too late — the page would
+     flash its content and only then get covered by the intro curtain. */
+  (function () {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim');
+      /* Dead-man switch: if the motion layer never boots (blocked script,
+         parse error) reveal everything rather than trap the page behind it. */
+      window.__animGuard = setTimeout(function () {
+        document.documentElement.classList.remove('js-anim');
+        var c = document.getElementById('curtain');
+        if (c) c.parentNode.removeChild(c);
+      }, 4000);
+    }
+  })();
+</script>
+</head>
+
+<body>
+
+<!-- Intro curtain — only ever exists when .js-anim is on (see style.css) -->
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="curtain__mark">
+    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <path d="M6 12h28M9 20h22M14 28h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="curtain__count"><span id="curtainNum">0</span></div>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Scroll progress rail -->
+<div class="rail" id="rail" aria-hidden="true">
+  <div class="rail__track"><div class="rail__fill" id="railFill"></div></div>
+  <div class="rail__knob" id="railKnob"></div>
+</div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+
+<!-- ───────────────────────────────────────── header -->
+<header class="hdr">
+  <a class="hdr__brand" href="#main" aria-label="Fathom, home">
+    <span class="hdr__mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="26" height="26">
+        <path d="M6 12h28M9 20h22M14 28h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="hdr__name">Fathom</span>
+  </a>
+  <span class="hdr__x" aria-hidden="true">&times;</span>
+  <span class="hdr__tag">A Product House</span>
+
+  <div class="hdr__right">
+    <a class="btn btn--accent hdr__cta" href="#contact" data-magnetic>
+      <span class="btn__label">Start a project</span>
+    </a>
+  </div>
+</header>
+
+<button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+  <span class="menubtn__lines" aria-hidden="true"><i></i><i></i></span>
+  <span class="sr">Open menu</span>
+</button>
+
+<!-- ───────────────────────────────────────── menu overlay -->
+<div class="menu" id="menu" hidden>
+  <nav class="menu__nav" aria-label="Primary">
+    <a href="#work"><span class="menu__idx">01</span><span class="menu__word">Work</span></a>
+    <a href="#services"><span class="menu__idx">02</span><span class="menu__word">Services</span></a>
+    <a href="#studio"><span class="menu__idx">03</span><span class="menu__word">Studio</span></a>
+    <a href="#process"><span class="menu__idx">04</span><span class="menu__word">Process</span></a>
+    <a href="#pricing"><span class="menu__idx">05</span><span class="menu__word">Care</span></a>
+    <a href="#contact"><span class="menu__idx">06</span><span class="menu__word">Contact</span></a>
+  </nav>
+  <div class="menu__foot">
+    <div><span class="mono">Mail</span><a href="mailto:hello@fathom.studio">hello@fathom.studio</a></div>
+    <div><span class="mono">Phone</span><a href="tel:+919876543210">+91 98765 43210</a></div>
+    <div><span class="mono">Social</span><a href="#contact">Instagram</a>, <a href="#contact">LinkedIn</a></div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ───────────────────────────────────────── hero -->
+<section class="hero" id="hero">
+  <div class="hero__media" aria-hidden="true">
+    <div class="hero__ambient-glow" id="heroGlow"></div>
+    <div class="hero__stage" id="heroStage">
+      <img class="hero__layer hero__layer--1" src="assets/hero/ridge-1.png" alt="" width="1600" height="1000" fetchpriority="high">
+      <img class="hero__layer hero__layer--2" src="assets/hero/ridge-2.png" alt="" width="1600" height="1000" fetchpriority="high">
+      <img class="hero__layer hero__layer--3" src="assets/hero/ridge-3.png" alt="" width="1600" height="1000" fetchpriority="high">
+    </div>
+    <div class="hero__fade"></div>
+  </div>
+
+  <div class="hero__body">
+    <p class="hero__kicker" data-reveal>
+      <strong>You don't need</strong>
+      <span>just a Website</span>
+    </p>
+
+    <h1 class="hero__title" data-split>
+      You need a 
+      <!-- Thunderbolt Icon (Cyan to Lime Gradient) -->
+      <span class="hero__bolt" aria-hidden="true">
+        <svg viewBox="0 0 28 36" width="34" height="44">
+          <defs>
+            <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34D399" />
+              <stop offset="50%" stop-color="#6EE7B7" />
+              <stop offset="100%" stop-color="#38BDF8" />
+            </linearGradient>
+          </defs>
+          <path d="M16 2L4 19h10l-2 15 14-19H16l2-13z" fill="url(#boltGrad)" />
+        </svg>
+      </span>
+      <span class="hero__highlight">powerful</span><br>
+      <!-- Multicolor Flower/Pinwheel Badge -->
+      <span class="hero__pinwheel" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="46" height="46">
+          <defs>
+            <radialGradient id="pw1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#60A5FA"/></radialGradient>
+            <radialGradient id="pw2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#818CF8"/><stop offset="100%" stop-color="#A855F7"/></radialGradient>
+            <radialGradient id="pw3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#EC4899"/><stop offset="100%" stop-color="#F43F5E"/></radialGradient>
+            <radialGradient id="pw4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#FBBF24"/></radialGradient>
+            <radialGradient id="pw5" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#A3E635"/><stop offset="100%" stop-color="#34D399"/></radialGradient>
+            <radialGradient id="pw6" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#38BDF8"/></radialGradient>
+          </defs>
+          <g transform="translate(20,20)">
+            <ellipse rx="5.5" ry="11" transform="rotate(0) translate(0,-8)" fill="url(#pw1)"/>
+            <ellipse rx="5.5" ry="11" transform="rotate(60) translate(0,-8)" fill="url(#pw2)"/>
+            <ellipse rx="5.5" ry="11" transform="rotate(120) translate(0,-8)" fill="url(#pw3)"/>
+            <ellipse rx="5.5" ry="11" transform="rotate(180) translate(0,-8)" fill="url(#pw4)"/>
+            <ellipse rx="5.5" ry="11" transform="rotate(240) translate(0,-8)" fill="url(#pw5)"/>
+            <ellipse rx="5.5" ry="11" transform="rotate(300) translate(0,-8)" fill="url(#pw6)"/>
+            <circle r="3.5" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </span>
+      <span class="hero__paper-badge">website</span> for your Brand.
+    </h1>
+
+    <div class="hero__meta">
+      <p class="hero__sub" data-reveal>
+        Websites, mobile and web apps, brand identity, and custom software. Built by senior engineers.
+      </p>
+
+      <div class="rating" data-reveal>
+        <span class="rating__faces" aria-hidden="true">
+          <i style="--a:#E8542F"></i><i style="--a:#1F3A5F"></i><i style="--a:#5B7A5A"></i><i style="--a:#8A6A4B"></i>
+        </span>
+        <span class="rating__text">
+          <strong>4.6 / 5 <span class="rating__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></strong>
+          <span>Loved by 50+ Clients</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="hero__cta" data-reveal>
+      <a class="btn btn--dark" href="#work" data-magnetic>
+        <span class="btn__ico" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 13L13 3M6 3h7v7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="btn__label">See our work</span>
+      </a>
+      <a class="btn btn--light" href="#process" data-magnetic>
+        <span class="btn__label">How we work</span>
+        <span class="btn__hint" aria-hidden="true">?</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__cue" aria-hidden="true">
+    <span class="hero__cueLine"></span>
+    <span class="mono">Scroll</span>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── clients (Large, Seamless, Clean) -->
+<!-- ───────────────────────────────────────── clients (Seamless Loop) -->
+<section class="clients">
+  <div class="clients__head" data-reveal>
+    <span class="mono">Selected clients</span>
+    <span class="mono clients__years">(2018&ndash;26&copy;)</span>
+  </div>
+
+  <div class="clients__slider" data-clients-slider>
+    <!-- Group 1 -->
+    <div class="clients__group">
+      <span class="clients__logo-wrap"><img src="assets/logos/kl.png" alt="Cassini" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/GR.webp" alt="Bellwether" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/udrive_logo.png" alt="Norrland" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/3m.png" alt="Quartz Bay" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/dun garage.webp" alt="Uplift" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/lf.png" alt="Meridian Co" width="260" height="60" loading="lazy"></span>
+    </div>
+
+    <!-- Group 2 (Duplicate for instant, seamless looping) -->
+    <div class="clients__group" aria-hidden="true">
+      <span class="clients__logo-wrap"><img src="assets/logos/kl.png" alt="" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/GR.webp" alt="" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/udrive_logo.png" alt="" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/3m.png" alt="" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/dun garage.webp" alt="" width="260" height="60" loading="lazy"></span>
+      <span class="clients__logo-wrap"><img src="assets/logos/lf.png" alt="" width="260" height="60" loading="lazy"></span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ───────────────────────────────────────── work -->
+<section class="work" id="work">
+  <div class="sechead" data-reveal>
+    <span class="sechead__title">Featured Work</span>
+    <a class="sechead__link" href="#contact">View all work <span aria-hidden="true">&rarr;</span></a>
+  </div>
+
+  <div class="work__grid" data-stagger>
+  <article class="case">
+  <a class="case__link" href="#contact">
+    <span class="case__media">
+      <img src="assets/work/kelp.jpg" alt="Kelp &amp; Ember — restaurant group website" width="1200" height="2000" loading="lazy" decoding="async">
+    </span>
+    
+    <span class="case__body">
+      <span class="case__title">Kelp &amp; Ember</span>
+      <span class="case__sub">Restaurant group</span>
+      <span class="case__tags">
+        <span class="tag">Website</span>
+        <span class="tag">Brand</span>
+      </span>
+    </span>
+
+    <!-- Corner Inverted Curve Notch + Indigo Bubble Action Button -->
+    <span class="case__notch" aria-hidden="true">
+      <span class="case__notch-curve-top"></span>
+      <span class="case__notch-curve-left"></span>
+      <span class="case__bubble">
+        <svg class="case__arrow" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </span>
+  </a>
+</article>
+
+   <article class="case">
+  <a class="case__link" href="#contact">
+    <span class="case__media">
+      <img src="assets/work/kelp.jpg" alt="Kelp &amp; Ember — restaurant group website" width="1200" height="2000" loading="lazy" decoding="async">
+    </span>
+    
+    <span class="case__body">
+      <span class="case__title">Kelp &amp; Ember</span>
+      <span class="case__sub">Restaurant group</span>
+      <span class="case__tags">
+        <span class="tag">Website</span>
+        <span class="tag">Brand</span>
+      </span>
+    </span>
+
+    <!-- Corner Inverted Curve Notch + Indigo Bubble Action Button -->
+    <span class="case__notch" aria-hidden="true">
+      <span class="case__notch-curve-top"></span>
+      <span class="case__notch-curve-left"></span>
+      <span class="case__bubble">
+        <svg class="case__arrow" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </span>
+  </a>
+</article>
+
+ <article class="case">
+  <a class="case__link" href="#contact">
+    <span class="case__media">
+      <img src="assets/work/kelp.jpg" alt="Kelp &amp; Ember — restaurant group website" width="1200" height="2000" loading="lazy" decoding="async">
+    </span>
+    
+    <span class="case__body">
+      <span class="case__title">Kelp &amp; Ember</span>
+      <span class="case__sub">Restaurant group</span>
+      <span class="case__tags">
+        <span class="tag">Website</span>
+        <span class="tag">Brand</span>
+      </span>
+    </span>
+
+    <!-- Corner Inverted Curve Notch + Indigo Bubble Action Button -->
+    <span class="case__notch" aria-hidden="true">
+      <span class="case__notch-curve-top"></span>
+      <span class="case__notch-curve-left"></span>
+      <span class="case__bubble">
+        <svg class="case__arrow" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </span>
+  </a>
+</article>
+
+    <article class="case">
+  <a class="case__link" href="#contact">
+    <span class="case__media">
+      <img src="assets/work/kelp.jpg" alt="Kelp &amp; Ember — restaurant group website" width="1200" height="2000" loading="lazy" decoding="async">
+    </span>
+    
+    <span class="case__body">
+      <span class="case__title">Kelp &amp; Ember</span>
+      <span class="case__sub">Restaurant group</span>
+      <span class="case__tags">
+        <span class="tag">Website</span>
+        <span class="tag">Brand</span>
+      </span>
+    </span>
+
+    <!-- Corner Inverted Curve Notch + Indigo Bubble Action Button -->
+    <span class="case__notch" aria-hidden="true">
+      <span class="case__notch-curve-top"></span>
+      <span class="case__notch-curve-left"></span>
+      <span class="case__bubble">
+        <svg class="case__arrow" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </span>
+  </a>
+</article>
+
+   <article class="case">
+  <a class="case__link" href="#contact">
+    <span class="case__media">
+      <img src="assets/work/kelp.jpg" alt="Kelp &amp; Ember — restaurant group website" width="1200" height="2000" loading="lazy" decoding="async">
+    </span>
+    
+    <span class="case__body">
+      <span class="case__title">Kelp &amp; Ember</span>
+      <span class="case__sub">Restaurant group</span>
+      <span class="case__tags">
+        <span class="tag">Website</span>
+        <span class="tag">Brand</span>
+      </span>
+    </span>
+
+    <!-- Corner Inverted Curve Notch + Indigo Bubble Action Button -->
+    <span class="case__notch" aria-hidden="true">
+      <span class="case__notch-curve-top"></span>
+      <span class="case__notch-curve-left"></span>
+      <span class="case__bubble">
+        <svg class="case__arrow" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </span>
+  </a>
+</article>
+
+<article class="case">
+  <a class="case__link" href="#contact">
+    <span class="case__media">
+      <img src="assets/work/kelp.jpg" alt="Kelp &amp; Ember — restaurant group website" width="1200" height="2000" loading="lazy" decoding="async">
+    </span>
+    
+    <span class="case__body">
+      <span class="case__title">Kelp &amp; Ember</span>
+      <span class="case__sub">Restaurant group</span>
+      <span class="case__tags">
+        <span class="tag">Website</span>
+        <span class="tag">Brand</span>
+      </span>
+    </span>
+
+    <!-- Corner Inverted Curve Notch + Indigo Bubble Action Button -->
+    <span class="case__notch" aria-hidden="true">
+      <span class="case__notch-curve-top"></span>
+      <span class="case__notch-curve-left"></span>
+      <span class="case__bubble">
+        <svg class="case__arrow" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </span>
+  </a>
+</article>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── services (scroll-driven) -->
+<section class="svc" id="services">
+  <div class="svc__sticky">
+    <div class="svc__card" id="svcCard">
+      <div class="svc__glow" aria-hidden="true"></div>
+      <div class="svc__inner">
+
+        <div class="svc__head">
+          <p class="svc__label"><span class="svc__dot" aria-hidden="true">+</span> What we do</p>
+          <h2 class="svc__h2">Services.<span class="svc__count">(4)</span></h2>
+        </div>
+
+        <div class="svc__rows" id="svcRows">
+
+          <div class="srow" data-svc="0">
+            <h3 class="srow__head">
+              <button class="srow__btn" type="button" aria-expanded="false" aria-controls="svcpanel-0">
+                <span class="srow__num">(001)</span>
+                <span class="srow__media" aria-hidden="true">
+                  <span class="srow__thumb"><img src="assets/services/s1-a.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                  <span class="srow__thumb"><img src="assets/services/s1-b.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                  <span class="srow__thumb"><img src="assets/services/s1-c.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                </span>
+                <span class="srow__title">Product &amp; interface design</span>
+                <span class="srow__plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="srow__panel" id="svcpanel-0">
+              <div class="srow__panelIn">
+                <p class="srow__desc">Interfaces that are obvious on the first visit and still fast on the hundredth. Research, flows, prototypes, and a design system your team can build on.</p>
+                <div class="srow__cats">
+                  <p class="srow__catsLabel">Categories</p>
+                  <div class="pills">
+                    <span class="pill">Interface design</span>
+                    <span class="pill">Design systems</span>
+                    <span class="pill">Prototyping</span>
+                    <span class="pill">Art direction</span>
+                    <span class="pill">Motion</span>
+                    <span class="pill">Accessibility</span>
+                    <span class="pill pill--more">4+</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="srow" data-svc="1">
+            <h3 class="srow__head">
+              <button class="srow__btn" type="button" aria-expanded="false" aria-controls="svcpanel-1">
+                <span class="srow__num">(002)</span>
+                <span class="srow__media" aria-hidden="true">
+                  <span class="srow__thumb"><img src="assets/services/s2-a.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                  <span class="srow__thumb"><img src="assets/services/s2-b.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                  <span class="srow__thumb"><img src="assets/services/s2-c.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                </span>
+                <span class="srow__title">Engineering &amp; build</span>
+                <span class="srow__plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="srow__panel" id="svcpanel-1">
+              <div class="srow__panelIn">
+                <p class="srow__desc">Hand-written frontends, typed APIs and infrastructure that doesn&rsquo;t need a babysitter. No page builders, no plugin sprawl, no mystery code.</p>
+                <div class="srow__cats">
+                  <p class="srow__catsLabel">Categories</p>
+                  <div class="pills">
+                    <span class="pill">Frontend</span>
+                    <span class="pill">APIs &amp; backends</span>
+                    <span class="pill">Headless CMS</span>
+                    <span class="pill">Performance</span>
+                    <span class="pill">Testing</span>
+                    <span class="pill">Infrastructure</span>
+                    <span class="pill pill--more">5+</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="srow" data-svc="2">
+            <h3 class="srow__head">
+              <button class="srow__btn" type="button" aria-expanded="false" aria-controls="svcpanel-2">
+                <span class="srow__num">(003)</span>
+                <span class="srow__media" aria-hidden="true">
+                  <span class="srow__thumb"><img src="assets/services/s3-a.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                  <span class="srow__thumb"><img src="assets/services/s3-b.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                  <span class="srow__thumb"><img src="assets/services/s3-c.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                </span>
+                <span class="srow__title">Brand &amp; identity</span>
+                <span class="srow__plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="srow__panel" id="svcpanel-2">
+              <div class="srow__panelIn">
+                <p class="srow__desc">A name, a mark, a voice and a system &mdash; enough to look inevitable everywhere the brand shows up, from an app icon to a shopfront.</p>
+                <div class="srow__cats">
+                  <p class="srow__catsLabel">Categories</p>
+                  <div class="pills">
+                    <span class="pill">Naming</span>
+                    <span class="pill">Logo &amp; marks</span>
+                    <span class="pill">Typography</span>
+                    <span class="pill">Guidelines</span>
+                    <span class="pill">Packaging</span>
+                    <span class="pill">Art direction</span>
+                    <span class="pill pill--more">4+</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="srow" data-svc="3">
+            <h3 class="srow__head">
+              <button class="srow__btn" type="button" aria-expanded="false" aria-controls="svcpanel-3">
+                <span class="srow__num">(004)</span>
+                <span class="srow__media" aria-hidden="true">
+                  <span class="srow__thumb"><img src="assets/services/s4-a.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                  <span class="srow__thumb"><img src="assets/services/s4-b.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                  <span class="srow__thumb"><img src="assets/services/s4-c.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"></span>
+                </span>
+                <span class="srow__title">Growth &amp; care</span>
+                <span class="srow__plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="srow__panel" id="svcpanel-3">
+              <div class="srow__panelIn">
+                <p class="srow__desc">The part most studios hand back with a login. We stay on: measure, tune, ship improvements, and keep the thing healthy long after launch.</p>
+                <div class="srow__cats">
+                  <p class="srow__catsLabel">Categories</p>
+                  <div class="pills">
+                    <span class="pill">Analytics</span>
+                    <span class="pill">SEO foundations</span>
+                    <span class="pill">Experiments</span>
+                    <span class="pill">Content ops</span>
+                    <span class="pill">Maintenance</span>
+                    <span class="pill">Support</span>
+                    <span class="pill pill--more">3+</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="svc__foot" id="svcFoot">
+          <a class="btn btn--paper" href="#contact" data-magnetic><span class="btn__label">Get started</span></a>
+          <p class="svc__footNote">Fixed scope, fixed price, senior hands only.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── studio -->
+<section class="studio" id="studio">
+  <div class="studio__grid">
+    <figure class="studio__card" data-reveal>
+      <img src="assets/people/founder.jpg" alt="Fathom studio portrait" width="720" height="900" loading="lazy" decoding="async">
+      <figcaption>
+        <span class="studio__name">Riya Anand</span>
+        <span class="mono">Founder &amp; principal engineer</span>
+      </figcaption>
+    </figure>
+
+    <div class="studio__text">
+      <p class="studio__lead" data-reveal>
+        Fathom is a small studio for founders and teams who are tired of
+        handing their product to whoever is available. Every project runs with
+        the same senior people from the first call to the last deploy.
+      </p>
+      <p class="studio__lead studio__lead--dim" data-reveal>
+        We work in short, visible cycles &mdash; scope, design, build, ship
+        &mdash; so you always know what exists, what&rsquo;s next, and what it
+        costs. No account managers, no handoffs, no surprise invoices.
+      </p>
+      <div class="studio__stats" data-stagger>
+        <div><strong data-count="40" data-suffix="+">40+</strong><span class="mono">Products shipped</span></div>
+        <div><strong data-count="9" data-suffix=" yrs">9 yrs</strong><span class="mono">Average senior experience</span></div>
+        <div><strong data-count="24" data-suffix="h">24h</strong><span class="mono">Reply time, every day</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── capabilities bento -->
+<section class="bento">
+  <div class="bento__head">
+    <h2 class="h2" data-split>The calmer way<br>to build software.</h2>
+    <p class="bento__sub" data-reveal>One team holds design, engineering and care &mdash; so nothing gets lost in the gap between them.</p>
+  </div>
+
+  <div class="bento__grid" data-stagger>
+
+    <div class="bcard bcard--dark bento__a">
+      <span class="bcard__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="30" height="30"><path d="M6 12h28M9 20h22M14 28h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </span>
+      <ul class="steplist">
+        <li><span class="mono">// 01</span> Design</li>
+        <li><span class="mono">// 02</span> Build</li>
+        <li><span class="mono">// 03</span> Deploy</li>
+        <li><span class="mono">// 04</span> Care</li>
+      </ul>
+      <h3 class="bcard__h">Everything you<br>need in one place</h3>
+      <p class="bcard__p">Design, build, deploy and maintain &mdash; all from <strong>one senior team</strong>.</p>
+    </div>
+
+    <div class="bcard bento__b">
+      <div class="bcard__top">
+        <span class="mono">// Shipped work</span>
+        <a class="bcard__link" href="#work">All projects <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <h3 class="bcard__h bcard__h--sm">Real projects, live right now</h3>
+      <div class="browsers">
+        <div class="browser"><span class="browser__bar"><i></i><i></i><i></i><em>northaven.com</em></span><img src="assets/work/northaven.jpg" alt="" width="1200" height="2000" loading="lazy" decoding="async"></div>
+        <div class="browser browser--tall"><span class="browser__bar"><i></i><i></i><i></i><em>tideline.app</em></span><img src="assets/work/tideline.jpg" alt="" width="1200" height="2000" loading="lazy" decoding="async"></div>
+        <div class="browser"><span class="browser__bar"><i></i><i></i><i></i><em>kelpandember.co</em></span><img src="assets/work/kelp.jpg" alt="" width="1200" height="2000" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+
+    <div class="bcard bcard--dash bento__c">
+      <div class="bcard__top"><span class="mono">// Process</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <h3 class="bcard__h bcard__h--sm">3 steps<br>to launch</h3>
+      <ul class="checks">
+        <li><span class="check" aria-hidden="true"></span>Scope &amp; design<span class="mono">01</span></li>
+        <li><span class="check" aria-hidden="true"></span>Build &amp; test<span class="mono">02</span></li>
+        <li><span class="check" aria-hidden="true"></span>Launch &amp; care<span class="mono">03</span></li>
+      </ul>
+    </div>
+
+    <div class="bcard bento__d">
+      <div class="bcard__top"><span class="mono">// Pricing</span><span class="badge">Save up to 60%</span></div>
+      <h3 class="bcard__h bcard__h--sm">Budget that goes<br>into the product</h3>
+      <p class="bcard__p">Cut overhead, not quality. You pay for the work, not the org chart between you and the engineer.</p>
+      <div class="compare">
+        <div class="compare__row"><span class="mono">Typical agency</span><span class="compare__bar"><i style="width:100%"></i></span><span class="compare__val">₹2,00,000</span></div>
+        <div class="compare__row compare__row--us"><span class="mono">Fathom</span><span class="compare__bar"><i style="width:38%"></i></span><span class="compare__val">₹40,000</span></div>
+      </div>
+    </div>
+
+    <div class="bcard bento__e">
+      <span class="mono">// Support</span>
+      <p class="bignum"><strong>24</strong><em>h</em></p>
+      <p class="bcard__p">Mail us any day &mdash; a real reply from a real engineer within one.</p>
+    </div>
+
+    <div class="bcard bcard--accent bento__f">
+      <h3 class="bcard__h bcard__h--sm">Focus on your business.<br>We&rsquo;ll hold the product.</h3>
+      <ul class="checks checks--light">
+        <li><span class="check" aria-hidden="true"></span>Senior engineers only</li>
+        <li><span class="check" aria-hidden="true"></span>Bespoke design, never a template</li>
+        <li><span class="check" aria-hidden="true"></span>Post-launch care included</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── process -->
+<section class="proc" id="process">
+  <div class="proc__head">
+    <h2 class="h2" data-split>From idea to launch<br>in weeks, not months.</h2>
+    <div class="proc__aside">
+      <p data-reveal>Clear scope, frequent demos, a real shipping schedule. No drawn-out meetings, no surprises &mdash; just a working product on a real date.</p>
+      <a class="btn btn--dark" href="#contact" data-reveal data-magnetic><span class="btn__label">Start a project</span></a>
+    </div>
+  </div>
+
+  <ol class="proc__list" data-stagger>
+    <li class="step">
+      <span class="mono">// Step 01</span>
+      <span class="step__num">01</span>
+      <h3 class="step__h">Discover &amp; scope</h3>
+      <p>We align on goals, scope and timeline, then map exactly what gets built &mdash; and what deliberately doesn&rsquo;t.</p>
+    </li>
+    <li class="step">
+      <span class="mono">// Step 02</span>
+      <span class="step__num">02</span>
+      <h3 class="step__h">Design &amp; prototype</h3>
+      <p>We design the experience and prototype the key flows, iterating with you in the open until it feels right.</p>
+    </li>
+    <li class="step">
+      <span class="mono">// Step 03</span>
+      <span class="step__num">03</span>
+      <h3 class="step__h">Build &amp; launch</h3>
+      <p>We build, test and ship &mdash; then stay on for the care plan so it keeps getting better after launch.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ───────────────────────────────────────── testimonials -->
+<section class="quotes">
+  <div class="sechead" data-reveal>
+    <span class="sechead__title">Trusted by founders and teams</span>
+    <span class="sechead__link">5.0 / 5 &middot; 40+ projects shipped</span>
+  </div>
+
+  <div class="marquee" data-marquee>
+    <div class="marquee__track">
+      <figure class="quote"><blockquote>They shipped in six weeks what our last agency spent seven months not shipping.</blockquote><figcaption><strong>Michael Clark</strong><span class="mono">Lyniq</span></figcaption></figure>
+      <figure class="quote"><blockquote>A smooth process from the first call to launch day. Genuinely senior people.</blockquote><figcaption><strong>Estelle Moreau</strong><span class="mono">Trifecta</span></figcaption></figure>
+      <figure class="quote"><blockquote>We&rsquo;ve worked with three studios before. Fathom is the only one we&rsquo;d hire again.</blockquote><figcaption><strong>Krzysztof Hejna</strong><span class="mono">Vectura</span></figcaption></figure>
+      <figure class="quote"><blockquote>Our conversion went up 34% in the first month. The site finally sells the way we do.</blockquote><figcaption><strong>Anita Rao</strong><span class="mono">Northaven</span></figcaption></figure>
+      <figure class="quote"><blockquote>They pushed back on half our ideas and were right about most of them.</blockquote><figcaption><strong>Tom Reyes</strong><span class="mono">Halo Health</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── pricing -->
+<section class="pricing" id="pricing">
+  <div class="pricing__head">
+    <span class="mono" data-reveal>Care &amp; maintenance</span>
+    <h2 class="h2" data-split>Built for the long run.</h2>
+    <p class="pricing__sub" data-reveal>Pick the plan that fits the product. Change or cancel any month.</p>
+  </div>
+
+  <div class="plans" data-stagger>
+    <div class="plan">
+      <h3 class="plan__h">Essentials</h3>
+      <p class="plan__for">Portfolios, landing pages, brochure sites.</p>
+      <p class="plan__price">₹3,499<span>/mo</span></p>
+      <a class="btn btn--outline" href="#contact"><span class="btn__label">Choose Essentials</span></a>
+      <ul class="plan__list">
+        <li>Uptime monitoring, 99.9% target</li>
+        <li>Monthly dependency &amp; security patches</li>
+        <li>SSL and domain renewal handled</li>
+        <li>Weekly automated backups</li>
+        <li>1 hour of content edits a month</li>
+        <li>Email support, 48-hour reply</li>
+      </ul>
+    </div>
+
+    <div class="plan plan--feat">
+      <span class="plan__flag">Most chosen</span>
+      <h3 class="plan__h">Growth</h3>
+      <p class="plan__for">Business sites, CMS-driven sites, service businesses.</p>
+      <p class="plan__price">₹8,999<span>/mo</span></p>
+      <a class="btn btn--paper" href="#contact"><span class="btn__label">Choose Growth</span></a>
+      <ul class="plan__list">
+        <li>Everything in Essentials</li>
+        <li>Daily automated backups</li>
+        <li>Framework &amp; package updates</li>
+        <li>4 hours of design or dev a month</li>
+        <li>Quarterly performance &amp; SEO review</li>
+        <li>Priority support, 24-hour reply</li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <h3 class="plan__h">Scale</h3>
+      <p class="plan__for">Products, marketplaces, anything with users logging in.</p>
+      <p class="plan__price">₹19,999<span>/mo</span></p>
+      <a class="btn btn--outline" href="#contact"><span class="btn__label">Choose Scale</span></a>
+      <ul class="plan__list">
+        <li>Everything in Growth</li>
+        <li>Staging environment &amp; release process</li>
+        <li>12 hours of design or dev a month</li>
+        <li>Error tracking and on-call triage</li>
+        <li>Monthly roadmap session</li>
+        <li>Same-day support, shared channel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── faq -->
+<section class="faq">
+  <div class="faq__head">
+    <h2 class="h2" data-split>Got questions?</h2>
+    <p data-reveal>If yours isn&rsquo;t here, write to us &mdash; a real person answers.</p>
+    <a class="btn btn--outline" href="#contact" data-reveal data-magnetic><span class="btn__label">Ask a question</span></a>
+  </div>
+
+  <div class="faq__list" data-stagger>
+    <div class="fq">
+      <h3><button type="button" class="fq__btn" aria-expanded="false"><span class="mono">01/</span><span class="fq__q">What exactly do you do?</span><span class="fq__ico" aria-hidden="true"></span></button></h3>
+      <div class="fq__panel"><div class="fq__panelIn"><p>Design and engineering for digital products: marketing sites, e-commerce, web apps, mobile apps, and the brand system around them. If it ships in a browser or an app store, we can build it.</p></div></div>
+    </div>
+    <div class="fq">
+      <h3><button type="button" class="fq__btn" aria-expanded="false"><span class="mono">02/</span><span class="fq__q">How does an engagement start?</span><span class="fq__ico" aria-hidden="true"></span></button></h3>
+      <div class="fq__panel"><div class="fq__panelIn"><p>A 30-minute call, then a written scope with a fixed price and a shipping date. You approve it before anything is built. Most projects start within two weeks of that call.</p></div></div>
+    </div>
+    <div class="fq">
+      <h3><button type="button" class="fq__btn" aria-expanded="false"><span class="mono">03/</span><span class="fq__q">What do you build with?</span><span class="fq__ico" aria-hidden="true"></span></button></h3>
+      <div class="fq__panel"><div class="fq__panelIn"><p>Whatever survives the next five years: standards-based frontends, typed APIs, boring databases, and a headless CMS when someone other than us needs to edit content. No page builders.</p></div></div>
+    </div>
+    <div class="fq">
+      <h3><button type="button" class="fq__btn" aria-expanded="false"><span class="mono">04/</span><span class="fq__q">How long does a project take?</span><span class="fq__ico" aria-hidden="true"></span></button></h3>
+      <div class="fq__panel"><div class="fq__panelIn"><p>A marketing site is typically three to five weeks. A product build is eight to sixteen. You get the date in the scope, and a demo every week so it never drifts quietly.</p></div></div>
+    </div>
+    <div class="fq">
+      <h3><button type="button" class="fq__btn" aria-expanded="false"><span class="mono">05/</span><span class="fq__q">What happens after launch?</span><span class="fq__ico" aria-hidden="true"></span></button></h3>
+      <div class="fq__panel"><div class="fq__panelIn"><p>A care plan, if you want one &mdash; monitoring, patches, backups and a monthly block of hours for improvements. If you&rsquo;d rather take it in-house, you get the code and a handover.</p></div></div>
+    </div>
+    <div class="fq">
+      <h3><button type="button" class="fq__btn" aria-expanded="false"><span class="mono">06/</span><span class="fq__q">How does pricing work?</span><span class="fq__ico" aria-hidden="true"></span></button></h3>
+      <div class="fq__panel"><div class="fq__panelIn"><p>Fixed price per scope, billed in two or three milestones. Care plans are monthly. Nothing is billed by the hour, so nobody is incentivised to take longer.</p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────────────────────────────────────── footer -->
+<footer class="foot" id="contact">
+  <div class="foot__grain" aria-hidden="true"></div>
+
+  <h2 class="foot__mega" data-split>Start a project.</h2>
+
+  <div class="foot__grid">
+    <div class="foot__left">
+      <figure class="fcard" data-reveal>
+        <img src="assets/people/founder.jpg" alt="" width="720" height="900" loading="lazy" decoding="async">
+        <span class="fcard__chip">Riya Anand</span>
+        <figcaption>
+          <p>I read every brief myself and reply within a day &mdash; with a real next step, not a calendar link.</p>
+          <span class="mono">&mdash; Founder</span>
+        </figcaption>
+      </figure>
+
+      <div class="foot__contact" data-reveal>
+        <span class="mono">Contact</span>
+        <a class="foot__phone" href="tel:+919876543210">+91 98765 43210</a>
+        <a class="foot__mail" href="mailto:hello@fathom.studio">hello@fathom.studio</a>
+      </div>
+    </div>
+
+    <div class="foot__right">
+      <p class="foot__blurb" data-reveal>
+        Whether you have a full brief or just an idea, we&rsquo;re here to shape
+        it. <strong>No pitch decks, no sales calls &mdash; just a clear next step.</strong>
+      </p>
+
+      <form class="cform" id="cform" novalidate>
+        <div class="cform__row">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" placeholder="Alex Johnson" autocomplete="name" required>
+        </div>
+        <div class="cform__row">
+          <label for="f-mail">Your email address</label>
+          <input id="f-mail" name="email" type="email" placeholder="example@email.com" autocomplete="email" required>
+        </div>
+        <div class="cform__row">
+          <label for="f-need">What are you looking for?</label>
+          <select id="f-need" name="need">
+            <option>A new website</option>
+            <option>A product or web app</option>
+            <option>Brand and identity</option>
+            <option>Care for something we already have</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="cform__send">
+          <button class="btn btn--paper" type="submit" data-magnetic><span class="btn__label">Send message</span></button>
+          <p class="cform__note" id="cformNote">By sending, you agree to our <a href="#contact">terms</a> and <a href="#contact">privacy policy</a>.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="foot__bar">
+    <div class="foot__cell foot__cell--brand">
+      <span class="hdr__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="24" height="24"><path d="M6 12h28M9 20h22M14 28h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </span>
+      <span>Fathom<sup>&reg;</sup></span>
+    </div>
+    <div class="foot__cell foot__cell--nav">
+      <a href="#main">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Care</a><a href="#contact">Contact</a>
+    </div>
+    <div class="foot__cell foot__cell--mail"><a href="mailto:hello@fathom.studio">hello@fathom.studio</a></div>
+    <div class="foot__cell foot__cell--social">
+      <a href="#contact" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+      <a href="#contact" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 9v10M5 5.5v.01M10 19v-5.5a3 3 0 016 0V19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+      <span class="mono">Privacy &middot; Terms</span>
+    </div>
+    <div class="foot__cell foot__cell--copy"><span class="mono">&copy; 2026 Fathom<sup>&reg;</sup></span></div>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/ScrollToPlugin.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
