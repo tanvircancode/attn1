@@ -848,6 +848,74 @@ body.menu-open .menubtn__lines i:last-child {
 .rating__text strong { font-size: var(--t-micro); font-weight: 700; letter-spacing: -.03em; }
 .rating__text span { font-size: var(--t-micro); color: var(--ink-55); }
 .rating__stars { color: #6D9EFF; font-size: 12px; letter-spacing: 1px; }
+/* ==========================================================================
+   Hero Capsule Badge ("50+ HAPPY CLIENTS")
+   ========================================================================== */
+
+.hero__badge-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: clamp(52px, 6vw, 62px);
+  padding: 0 clamp(20px, 2.4vw, 28px);
+  background: #FFFFFF;
+  border: 2px solid #141414;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  cursor: default;
+  user-select: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+
+.hero__badge-capsule:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: #6D9EFF;
+  box-shadow: 0 12px 28px -6px rgba(109, 158, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* 50+ Number */
+.hero__badge-num {
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #141414;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two-line stacked labels */
+.hero__badge-labels {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  gap: 1px;
+}
+
+/* HAPPY (Periwinkle Blue) */
+.hero__badge-top {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #6D9EFF;
+  text-transform: uppercase;
+}
+
+/* CLIENTS (Dark) */
+.hero__badge-bottom {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #141414;
+  text-transform: uppercase;
+}
+.hero__social-proof {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
 
 .hero__cta {
   margin-top: clamp(32px, 4.5vw, 62px);
