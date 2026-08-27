@@ -156,42 +156,60 @@
   /* -------------------------------------------------------- 4. curtain */
 
   function runCurtain() {
-    var curtain = $('#curtain');
+    var logoCurtain = document.getElementById('logoCurtain') || document.getElementById('curtain');
 
     var fireHero = function () {
-      $$('.hero [data-reveal], .hero [data-split]').forEach(function (el, i) {
+      $$('.hero [data-reveal], .hero [data-split]').forEach(function (el) {
         if (el._heroReveal) el._heroReveal();
       });
-      // the accent bar behind "ships." wipes in after the line has landed
-      var mark = $('.hero__title .mark');
+      var mark = $('.hero__title .mark') || $('.hero__highlight');
       if (mark) {
-        gsap.fromTo(mark, { '--markScale': 0 },
-          { '--markScale': 1, duration: .7, ease: 'power3.inOut', delay: .55 });
+        gsap.fromTo(mark, 
+          { '--markScale': 0, opacity: 0, scale: 0.96 },
+          { '--markScale': 1, opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out', delay: 0.35 }
+        );
       }
     };
 
-    if (!MOTION || !curtain) {
-      if (curtain && curtain.parentNode) curtain.parentNode.removeChild(curtain);
+    if (!MOTION || !logoCurtain) {
+      if (logoCurtain && logoCurtain.parentNode) {
+        logoCurtain.parentNode.removeChild(logoCurtain);
+      }
+      fireHero();
       return;
     }
 
-    var num = $('#curtainNum');
-    var counter = { v: 0 };
+    var markEl = $('.logo-curtain__mark', logoCurtain) || $('.curtain__mark', logoCurtain);
 
     var tl = gsap.timeline({
       onComplete: function () {
-        if (curtain.parentNode) curtain.parentNode.removeChild(curtain);
-        ScrollTrigger.refresh();
+        if (logoCurtain && logoCurtain.parentNode) {
+          logoCurtain.parentNode.removeChild(logoCurtain);
+        }
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
       }
     });
 
-    tl.to(counter, {
-      v: 100, duration: 1.05, ease: 'power2.inOut',
-      onUpdate: function () { num.textContent = Math.round(counter.v); }
-    })
-      .to('.curtain__mark', { opacity: 0, duration: .3, ease: 'power2.out' }, '-=0.15')
-      .to(curtain, { yPercent: -100, duration: .95, ease: 'expo.inOut' }, '-=0.05')
-      .add(fireHero, '-=0.55');
+    // 1. Reveal logo in place with a smooth scale & fade
+    if (markEl) {
+      tl.fromTo(markEl, 
+        { opacity: 0, scale: 0.92, y: 15 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+      )
+      // 2. Brief hold, then subtle scale-up before sliding away
+      .to(markEl, 
+        { opacity: 0, scale: 1.05, duration: 0.35, ease: 'power2.in', delay: 0.4 }
+      );
+    }
+
+    // 3. Fast, fluid upward curtain wipe revealing the hero page
+    tl.to(logoCurtain, 
+      { yPercent: -100, duration: 0.85, ease: 'expo.inOut' },
+      markEl ? '-=0.1' : '0'
+    )
+    .add(fireHero, '-=0.5');
   }
 
   /* -------------------------------------------------- 5. hero parallax */
